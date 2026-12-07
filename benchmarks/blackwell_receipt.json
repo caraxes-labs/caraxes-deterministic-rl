@@ -1,0 +1,136 @@
+{
+  "product": "Caraxes Deterministic RL Engine",
+  "hardware": {
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "compute_capability": "sm_120",
+    "vram_gib": 94.97,
+    "physical_gddr7_peak_gbs": 1597.0
+  },
+  "benchmarks": {
+    "exact_reduction_throughput": {
+      "testbed": "2.0 GiB float64 buffer (268.4M elements) on RTX PRO 6000 Blackwell",
+      "caraxes_latency_ms": 2.057,
+      "caraxes_bandwidth_gbs": 1043.8,
+      "caraxes_bandwidth_tbs": 1.04,
+      "gddr7_utilization_pct": 65.4,
+      "torch_sum_bandwidth_gbs": 1458.7,
+      "reversed_order_bitdiff": 0,
+      "ulp_error": 0,
+      "adversarial_1gib_cancellation": {
+        "pattern": "[1e90, 1+eps, -eps, -1e90] repeated across 1.0 GiB",
+        "caraxes_result": 33554432.0,
+        "torch_sum_result": 0.0,
+        "bitdiff": 0
+      }
+    },
+    "qwen4_35b_rl_policy_drift": {
+      "testbed": "Live Qwen/Qwen4-35B-A3B-FP8 (65,536 evaluated logits) on RTX PRO 6000 Blackwell",
+      "cublas_batch_b64_divergent_logits": 22430,
+      "cublas_tp4_divergent_logits": 29340,
+      "cublas_tp8_divergent_logits": 35256,
+      "cublas_tp8_rank_order_flips": 3499,
+      "cublas_tp8_top1_flips": 1,
+      "cublas_b64_max_rl_is_ratio_drift_pct": 11.37,
+      "cublas_tp8_max_rl_is_ratio_drift_pct": 21.42,
+      "caraxes_divergent_logits_b1_to_b64_tp1_to_tp8": 0,
+      "caraxes_rank_order_flips": 0,
+      "caraxes_max_rl_is_ratio_drift_pct": 0.0
+    },
+    "deterministic_multi_lora_sgmv": {
+      "testbed": "Batched multi-adapter SGMV on RTX PRO 6000 Blackwell (2 independent runs)",
+      "qwen4_run_before_ms": 2.934,
+      "qwen4_run_after_ms": 0.1561,
+      "qwen4_run_speedup_x": 18.8,
+      "qwen25_7b_run_before_ms": 2.9463,
+      "qwen25_7b_run_after_ms": 0.1543,
+      "qwen25_7b_run_speedup_x": 19.09,
+      "bitdiff": 0,
+      "fp8_block128_dx_rel_err": 0.0
+    },
+    "low_memory_exact_master_optimizer": {
+      "testbed": "Live Qwen/Qwen2.5-14B on 1x 95 GiB RTX PRO 6000 Blackwell (LR = 5e-6)",
+      "state_bytes_per_param": 6.03,
+      "live_vram_gib": 87.63,
+      "memory_advantage_vs_8bit_baseline_pct": 21.0,
+      "pytorch_bf16_status": "OOM on 1x 95 GiB GPU",
+      "active_weights_at_lr_5e6_pct": 99.98,
+      "naive_8bit_rne_active_weights_micro_stress_pct": 0.0
+    }
+  },
+  "latest_live_falsification_receipt_44f9e2435549fcda": {
+    "utc_timestamp": "2026-12-07T18:10:31Z",
+    "cublas_bf16_b64_divergent_logits": 2195,
+    "cublas_bf16_b64_rl_is_drift_pct": 28.4022,
+    "cublas_bf16_tp8_divergent_logits": 4915,
+    "cublas_bf16_tp8_rl_is_drift_pct": 39.3469,
+    "caraxes_tp8_divergent": 0,
+    "caraxes_rl_is_drift_pct": 0.0,
+    "ieee754_4corners_caraxes_bitdiff": 0,
+    "ieee754_4corners_torch_failures": 3,
+    "lr_5e6_256m_caraxes_alive_pct": 100.0,
+    "lr_5e6_256m_naive_bf16_alive_pct": 0.0,
+    "lr_5e6_step1_lossless_master_max_abs_diff_vs_fp32_adamw": 0.0,
+    "optimizer_quantization_honesty_note": "Step-1 max_abs_diff=0.0 verifies lossless FP32 master reconstruction (m_0=v_0=0); multi-step optimizer moments (m, sqrt(v)) are block-256 quantized by design. Unlike standard FP32 or blockwise 8-bit AdamW (whose g^2 overflows 100% to Inf at |g|>=1.84e19), Caraxes updates sqrt(v) directly with 0 non-finite values at |g|=1e25 and branchless linear block scaling (3.777 ms / 256M params).",
+    "reduction_boundary_architecture_note": "Dense BF16/FP8 GEMMs stay on native Tensor Cores (small-M SIMT GEMV fallback disabled; B=1 padded into identical fixed MMA K-atom & sequential mainloop, single-CTA deterministic epilogue on datacenter Blackwell). Exact GPU accumulation sits strictly at the reduction boundary (Split-K epilogue, TP AllReduce, logits/KL/advantage/grad-norm), targeting <= 2.5% E2E step overhead.",
+    "spike_1e25_std_adamw_inf_pct": 100.0,
+    "spike_1e25_caraxes_nonfinite": 0,
+    "det_sgmv_speedup_x": 19.17,
+    "det_sgmv_bitdiff": 0,
+    "fp8_dx_prime_shape_67x513x509_rel_err": 2.9e-07
+  },
+  "real_llm_benchmarks_receipt_2fe328cf": {
+    "qwen25_7b_tp_logit_determinism": {
+      "cublas_batch_b1_vs_b64_divergent": 1014,
+      "cublas_tp2_divergent": 1780,
+      "cublas_tp4_divergent": 1721,
+      "cublas_tp8_divergent": 1746,
+      "caraxes_b1_to_b64_and_tp1_to_tp8_divergent": 0
+    },
+    "qwen25_14b_single_gpu_94_97gib": {
+      "pytorch_bf16_oom": true,
+      "bitsandbytes_8bit_tok_s": 1024.9,
+      "flashoptim_tok_s": 1428.5,
+      "caraxes_6bp_vram_gib": 87.627,
+      "caraxes_6bp_tok_s": 1239.6
+    },
+    "qwen25_7b_lr_5e6_active_weights_pct": {
+      "pytorch_bf16": 5.35,
+      "bitsandbytes_8bit": 5.04,
+      "flashoptim": 84.61,
+      "caraxes_6bp": 99.98
+    }
+  },
+  "verified_rlvr_moe_nvfp4_extensions": {
+    "zero_copy_trainer_rollout_arena_qwen3_0_6b": {
+      "param_data_ptr_invariant": "310/310",
+      "duplicated_weight_bytes": 0,
+      "sync_latency_ms": 0.0,
+      "kl_divergence": 0.0,
+      "grpo_action_bitdiffs_of_512": 0,
+      "baseline_fp8_rollout_mean_kl": 0.013758,
+      "baseline_fp8_top1_flip_pct": 11.76
+    },
+    "cross_gen_nvfp4_0ulp_ampere_eq_blackwell": {
+      "exhaustive_e2m1_e4m3_bitdiffs_of_65536": 0,
+      "adversarial_k4096_cancel_caraxes_drifts_of_500": 0,
+      "adversarial_k4096_cancel_naive_fp32_drifts_of_500": 500
+    },
+    "moe_top8_router_1ulp_stabilization": {
+      "geometry": "B=64, E=64, Top-8",
+      "naive_bf16_1ulp_expert_flip_pct": 38.48,
+      "caraxes_canonical_router_expert_flip_pct": 0.0,
+      "weight_bitdiffs": 0
+    }
+  },
+  "latest_1000step_optimizer_receipt_e35cb554110f9e4a": {
+    "noiseless_kappa10000_1000step_sr_rel_l2": 2.8588349818078487e-05,
+    "stochastic_noise005_1000step_sr_rel_l2": 0.0006976116213969981,
+    "cold_256m_step_ms": 3.331,
+    "cold_256m_phys_rw_gbs": 1133.3
+  },
+  "receipt_sha256_anchors_full": {
+    "real_llm_7b_14b_file_sha256": "9b28990fc1718d6478ebabdb9fe3eb51d0ce9018e90b4884b605b7f57382aa0c",
+    "two_phase_dvfs_1000step_file_sha256": "54c8da5db25d3ecb8174dd138c28ae951228f0ac21611265f4d04b522f42f37d",
+    "unified_blackwell_suite_file_sha256": "e627d831df3a4b67c8c7f8de9231045121cd1323baacf0218f3bccce66fe1b20"
+  }
+}

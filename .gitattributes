@@ -1,0 +1,6 @@
+# Classify public C-ABI GPU interface headers as CUDA; exclude Python evaluation harnesses from language stats.
+*.h linguist-language=Cuda linguist-detectable=true
+*.py linguist-vendored
+tests/** linguist-vendored
+benchmarks/** linguist-vendored
+python/** linguist-vendored

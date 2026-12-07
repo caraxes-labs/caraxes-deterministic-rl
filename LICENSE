@@ -1,0 +1,14 @@
+Copyright (c) 2026 Caraxes Labs. All rights reserved.
+
+Evaluation headers, benchmark harnesses, baseline reproduction scripts, and
+verification receipts in this repository are provided strictly for technical
+due-diligence and evaluation purposes.
+
+Commercial deployment, production use, redistribution, reverse engineering, or
+access to the compiled GPU acceleration runtime requires a separate commercial
+license agreement with Caraxes Labs.
+
+No license, express or implied, is granted under any patents, copyrights, or
+trade secrets of Caraxes Labs.
+
+THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
