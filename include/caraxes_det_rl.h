@@ -1,4 +1,4 @@
-/* Public C-ABI GPU interface header (CUDA Linguist classification). */
+/* Public C-ABI GPU interface header. */
 #ifndef CARAXES_DET_RL_H
 #define CARAXES_DET_RL_H
 
